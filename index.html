@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KatyNails | Эксклюзивный маникюр в Симферополе</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <style>
+        :root {
+            --neon-pink: #ff00ff;
+            --neon-purple: #9d00ff;
+            --neon-blue: #00ffff;
+            --dark-bg: #0a0a0a;
+            --dark-card: #151515;
+            --light-text: #ffffff;
+            --gray-text: #b0b0b0;
+            --gradient: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+            --gradient-blue: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            --glow: 0 0 20px rgba(255, 0, 255, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--dark-bg);
+            color: var(--light-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Плавный скролл */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Герой секция */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 40px 20px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 0, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(157, 0, 255, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .title-glitch {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            position: relative;
+            animation: glitch 3s infinite;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            1% { transform: translate(-2px, 2px); }
+            2% { transform: translate(2px, -1px); }
+            3% { transform: translate(-1px, -2px); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--gray-text);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+
+        .hero-image-container {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin: 40px auto;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid transparent;
+            background: var(--gradient) border-box;
+            animation: rotateBorder 10s linear infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes rotateBorder {
+            0% { border-color: var(--neon-pink); }
+            33% { border-color: var(--neon-purple); }
+            66% { border-color: var(--neon-blue); }
+            100% { border-color: var(--neon-pink); }
+        }
+
+        .image-glow {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            border-radius: 50%;
+            background: var(--gradient);
+            filter: blur(30px);
+            opacity: 0.5;
+            animation: pulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { opacity: 0.3; transform: scale(0.95); }
+            to { opacity: 0.6; transform: scale(1.05); }
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 45px;
+            margin: 15px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: var(--glow), 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.8), 0 15px 40px rgba(0, 0, 0, 0.4);
+            letter-spacing: 2px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--neon-blue);
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 255, 255, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+        }
+
+        .btn i {
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Эффект при нажатии */
+        .btn-effect {
+            position: relative;
+        }
+
+        .btn-effect:active {
+            animation: clickEffect 0.3s ease;
+        }
+
+        @keyframes clickEffect {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+
+        /* Секции */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        /* О мастере */
+        .about {
+            background: var(--dark-card);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 10%, rgba(255, 0, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 90%, rgba(0, 255, 255, 0.05) 0%, transparent 50%);
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .about-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.4s ease;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-pink);
+            box-shadow: var(--glow);
+        }
+
+        .about-card i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .about-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--light-text);
+        }
+
+        /* Портфолио */
+        .portfolio {
+            position: relative;
+        }
+
+        .swiper-container {
+            width: 100%;
+            height: 600px;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .swiper-slide {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s ease;
+        }
+
+        .swiper-slide-active img {
+            transform: scale(1.1);
+        }
+
+        .slide-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 40px;
+            color: white;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .swiper-slide-active .slide-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: var(--neon-pink) !important;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            width: 60px !important;
+            height: 60px !important;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .swiper-button-next:hover,
+        .swiper-button-prev:hover {
+            background: rgba(255, 0, 255, 0.2);
+            transform: scale(1.1);
+            box-shadow: var(--glow);
+        }
+
+        .swiper-button-next::after,
+        .swiper-button-prev::after {
+            font-size: 1.5rem !important;
+            font-weight: bold;
+        }
+
+        .swiper-pagination-bullet {
+            background: var(--gray-text) !important;
+            opacity: 0.5;
+            width: 12px !important;
+            height: 12px !important;
+            transition: all 0.3s ease;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: var(--neon-pink) !important;
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        /* CTA */
+        .cta {
+            background: var(--gradient);
+            padding: 100px 40px;
+            border-radius: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin: 80px auto;
+            max-width: 1000px;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1%, transparent 1%);
+            background-size: 50px 50px;
+            animation: move 20s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes move {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 30px;
+            color: white;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .social-icon:hover {
+            background: white;
+            color: var(--neon-pink);
+            transform: translateY(-10px) rotate(15deg);
+            box-shadow: var(--glow);
+        }
+
+        /* Футер */
+        footer {
+            background: #050505;
+            padding: 60px 20px 40px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            color: var(--gray-text);
+        }
+
+        .footer-info div {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-info i {
+            color: var(--neon-pink);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .title-glitch { font-size: 3.5rem; }
+            .section-title { font-size: 2.8rem; }
+            .swiper-container { height: 500px; }
+            .cta-title { font-size: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            .title-glitch { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1.1rem; }
+            .hero-image-container { width: 250px; height: 250px; }
+            .section-title { font-size: 2.2rem; }
+            .btn { padding: 15px 30px; font-size: 0.9rem; }
+            .swiper-container { height: 400px; }
+            .cta-title { font-size: 2.5rem; }
+            .cta { padding: 60px 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .title-glitch { font-size: 2rem; letter-spacing: 2px; }
+            .hero-subtitle { font-size: 1rem; }
+            .section-title { font-size: 1.8rem; }
+            .swiper-container { height: 300px; }
+            .cta-title { font-size: 2rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .footer-info { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Герой -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="title-glitch">KATY NAILS</h1>
+            <p class="hero-subtitle">Эксклюзивный маникюр в Симферополе. Создаю космическую красоту на ваших ногтях.</p>
+            
+            <div class="hero-image-container">
+                <div class="image-glow"></div>
+                <img src="photos/1.jpg" alt="Катя, мастер маникюра" class="hero-image" id="mainPhoto">
+            </div>
+            
+            <div class="hero-buttons">
+                <a href="https://t.me/katynails02" class="btn btn-primary btn-effect" target="_blank" id="bookingBtn">
+                    <i class="fas fa-rocket"></i>Записаться
+                </a>
+                <a href="https://t.me/katynailssimf" class="btn btn-secondary btn-effect" target="_blank">
+                    <i class="fab fa-telegram"></i>Telegram Канал
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- О мастере -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <h2 class="section-title">ФИЛОСОФИЯ КРАСОТЫ</h2>
+            
+            <div class="about-grid">
+                <div class="about-card">
+                    <i class="fas fa-atom"></i>
+                    <h3>ТЕХНОЛОГИЧНО</h3>
+                    <p>Использую только профессиональные материалы и оборудование. Стерильность на уровне операционной.</p>
+                </div>
+                
+                <div class="about-card">
+                    <i class="fas fa-sparkles"></i>
+                    <h3>ЭКСКЛЮЗИВНО</h3>
+                    <p>Каждый дизайн — уникальное произведение искусства. Никаких шаблонов, только индивидуальный подход.</p>
+                </div>
+                
+                <div class="about-card">
+                    <i class="fas fa-infinity"></i>
+                    <h3>КОМФОРТНО</h3>
+                    <p>Пространство, где вы отдыхаете душой. Кофе, музыка, приятная атмосфера и забота о каждой детали.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Портфолио -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <h2 class="section-title">МОИ РАБОТЫ</h2>
+            
+            <div class="swiper-container">
+                <div class="swiper-wrapper" id="gallery">
+                    <!-- Слайды добавляются через JS -->
+                </div>
+                
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta">
+                <div class="cta-content">
+                    <h2 class="cta-title">ГОТОВА К ПРЕОБРАЖЕНИЮ?</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9;">Зажги свою галактику на кончиках пальцев</p>
+                    
+                    <a href="https://t.me/katynails02" class="btn btn-primary btn-effect" target="_blank" id="ctaBookingBtn">
+                        <i class="fas fa-stars"></i>ЗАПИСАТЬСЯ
+                    </a>
+                    
+                    <div class="social-links">
+                        <a href="https://t.me/katynailssimf" class="social-icon" target="_blank" title="Telegram канал">
+                            <i class="fab fa-telegram-plane"></i>
+                        </a>
+                        <a href="https://t.me/katynails02" class="social-icon" target="_blank" title="Написать в Telegram">
+                            <i class="fas fa-comment-alt"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">KATYNAILS</div>
+            <p style="color: var(--gray-text); margin-bottom: 20px;">Эксклюзивный маникюр в Симферополе</p>
+            
+            <div class="footer-info">
+                <div>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Симферополь</span>
+                </div>
+                <div>
+                    
+                    
+                </div>
+                <div>
+                    <i class="fas fa-star"></i>
+                    <span>Только по записи</span>
+                </div>
+            </div>
+            
+            <p style="margin-top: 40px; color: rgba(255,255,255,0.3); font-size: 0.9rem;">
+                © 2025 KATYNAILS. Все права защищены. Сделано с любовью к космосу
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // Фото работ
+        const portfolioImages = [
+            'photos/2.jpg',
+            'photos/3.jpg',
+            'photos/4.jpg',
+            'photos/5.jpg',
+            'photos/6.jpg',
+            'photos/7.jpg',
+            'photos/8.jpg'
+        ];
+
+        // Описания для слайдов
+        const slideTitles = [
+            "ГАЛАКТИЧЕСКИЙ БЛЕСК",
+            "НЕОНОВЫЙ КОСМОС",
+            "ЗВЁЗДНАЯ ПЫЛЬ",
+            "КОСМИЧЕСКИЙ ГРАДИЕНТ",
+            "СВЕРХНОВАЯ",
+            "ТЁМНАЯ МАТЕРИЯ",
+            "СИЯНИЕ ТУМАННОСТИ"
+        ];
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Создаем слайды
+            const gallery = document.getElementById('gallery');
+            portfolioImages.forEach((imgSrc, index) => {
+                const slide = document.createElement('div');
+                slide.className = 'swiper-slide';
+                
+                const img = document.createElement('img');
+                img.src = imgSrc;
+                img.alt = `Работа Кати ${index + 1}`;
+                img.onerror = function() {
+                    // Создаем красивую заглушку
+                    this.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600"><defs><linearGradient id="grad${index}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23ff00ff"/><stop offset="50%" style="stop-color:%239d00ff"/><stop offset="100%" style="stop-color:%2300ffff"/></linearGradient></defs><rect width="1200" height="600" fill="url(%23grad${index})"/><text x="600" y="300" font-family="Arial" font-size="48" text-anchor="middle" fill="white">${slideTitles[index]}</text></svg>`;
+                };
+                
+                const overlay = document.createElement('div');
+                overlay.className = 'slide-overlay';
+                overlay.innerHTML = `
+                    <h3 style="font-size: 2rem; margin-bottom: 10px;">${slideTitles[index]}</h3>
+                    <p style="opacity: 0.9;">Эксклюзивный дизайн</p>
+                `;
+                
+                slide.appendChild(img);
+                slide.appendChild(overlay);
+                gallery.appendChild(slide);
+            });
+
+            // Инициализация Swiper с крутыми эффектами
+            const swiper = new Swiper('.swiper-container', {
+                loop: true,
+                speed: 1000,
+                effect: 'slide',
+                autoplay: {
+                    delay: 4000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                    dynamicBullets: true,
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                grabCursor: true,
+                centeredSlides: true,
+                slidesPerView: 'auto',
+                spaceBetween: 30,
+                breakpoints: {
+                    320: {
+                        slidesPerView: 1,
+                        spaceBetween: 20
+                    },
+                    768: {
+                        slidesPerView: 1,
+                        spaceBetween: 30
+                    },
+                    1200: {
+                        slidesPerView: 'auto',
+                        spaceBetween: 40
+                    }
+                }
+            });
+
+            // Добавляем звук переключения слайдов
+            swiper.on('slideChange', function() {
+                // Можно добавить звуковой эффект, если нужно
+            });
+
+            // Обработка ошибки основного фото
+            const mainPhoto = document.getElementById('mainPhoto');
+            mainPhoto.onerror = function() {
+                this.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><defs><radialGradient id="gradMain" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:%23ff00ff"/><stop offset="50%" style="stop-color:%239d00ff"/><stop offset="100%" style="stop-color:%2300ffff"/></radialGradient></defs><circle cx="200" cy="200" r="190" fill="url(%23gradMain)"/><text x="200" y="210" font-family="Arial" font-size="24" text-anchor="middle" fill="white">KATY NAILS</text></svg>`;
+            };
+
+            // Эффект при нажатии на кнопки
+            const buttons = document.querySelectorAll('.btn-effect');
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    // Создаем частицы
+                    for(let i = 0; i < 15; i++) {
+                        createParticle(e.clientX, e.clientY);
+                    }
+                    
+                    // Вибрация на мобильных
+                    if(navigator.vibrate) {
+                        navigator.vibrate(50);
+                    }
+                });
+            });
+
+            // Функция создания частиц
+            function createParticle(x, y) {
+                const particle = document.createElement('div');
+                const colors = ['#ff00ff', '#9d00ff', '#00ffff'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                particle.style.cssText = `
+                    position: fixed;
+                    pointer-events: none;
+                    width: 15px;
+                    height: 15px;
+                    background: ${color};
+                    border-radius: 50%;
+                    z-index: 9999;
+                    top: ${y}px;
+                    left: ${x}px;
+                    animation: particleFly 1s ease-out forwards;
+                `;
+                
+                document.body.appendChild(particle);
+                
+                // Удаляем частицу после анимации
+                setTimeout(() => {
+                    particle.remove();
+                }, 1000);
+            }
+
+            // Предзагрузка изображений
+            function preloadImages() {
+                const images = ['photos/1.jpg', ...portfolioImages];
+                images.forEach(src => {
+                    const img = new Image();
+                    img.src = src;
+                });
+            }
+
+            preloadImages();
+            
+            // Добавляем анимацию для карточек при скролле
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Наблюдаем за карточками
+            document.querySelectorAll('.about-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'all 0.6s ease';
+                observer.observe(card);
+            });
+        });
+
+        // Добавляем стили для анимации частиц
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes particleFly {
+                0% {
+                    transform: translate(0, 0) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: 
+                        translate(
+                            ${Math.random() * 200 - 100}px,
+                            ${Math.random() * 200 - 100}px
+                        ) 
+                        scale(0);
+                    opacity: 0;
+                }
+            }
+            
+            @keyframes float {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-20px); }
+            }
+            
+            .hero-buttons {
+                animation: float 6s ease-in-out infinite;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
